@@ -1,0 +1,28 @@
+[package]
+name = "theokratische-notizen"
+version = "3.3.4"
+edition = "2021"
+description = "Deutschsprachiger Nachbau der Notizen-App als Desktop-Programm"
+
+[lib]
+name = "theokratische_notizen"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "theokratische-notizen"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["glow", "default_fonts", "x11", "wayland", "android-native-activity"] }
+egui = "0.29.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+winit = { version = "0.30", default-features = false, features = ["x11", "wayland"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+[profile.release]
+opt-level = 2

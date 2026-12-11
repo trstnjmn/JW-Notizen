@@ -1,0 +1,8 @@
+# Von Rust erzeugte Build-Dateien (mehrere GB, nicht ins Repository)
+/target/
+**/*.rs.bk
+*.pdb
+
+# Temporäre Dateien
+*.tmp
+*.log
