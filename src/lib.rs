@@ -4,7 +4,7 @@
 use eframe::{egui, App as EframeApp, CreationContext, NativeOptions};
 use egui::{
     Align2, Color32, FontData, FontDefinitions, FontFamily, FontId, Id, Painter, Pos2, Rect,
-    RichText, Sense, Shape, Stroke, Ui, Vec2,
+    Sense, Shape, Stroke, Ui,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -370,7 +370,7 @@ fn icon_menu(p: &Painter, r: Rect, c: Color32) {
 fn icon_search(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height());
     let center = egui::pos2(r.center().x - w * 0.07, r.center().y - w * 0.07);
-    p.circle_stroke(center, w * 0.27, Stroke::new(1.9, c));
+    p.circle_stroke(center, w * 0.27, Stroke::new(1.9_f32, c));
     line(&p, egui::pos2(center.x + w * 0.20, center.y + w * 0.20), egui::pos2(r.center().x + w * 0.30, r.center().y + w * 0.30), c, 1.9);
 }
 fn icon_plus(p: &Painter, r: Rect, c: Color32) {
@@ -383,7 +383,7 @@ fn icon_folder(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height());
     let x = r.center().x; let y = r.center().y;
     let a = w * 0.30;
-    p.rect_stroke(Rect::from_center_size(egui::pos2(x, y + a * 0.16), egui::vec2(a * 2.0, a * 1.55)), 1.0, Stroke::new(1.6, c));
+    p.rect_stroke(Rect::from_center_size(egui::pos2(x, y + a * 0.16), egui::vec2(a * 2.0, a * 1.55)), 1.0, Stroke::new(1.6_f32, c));
     line(&p, egui::pos2(x - a, y - a * 0.20), egui::pos2(x - a * 0.55, y - a * 0.20), c, 1.6);
     line(&p, egui::pos2(x - a, y - a * 0.20), egui::pos2(x - a, y - a * 0.62), c, 1.6);
     line(&p, egui::pos2(x - a, y - a * 0.62), egui::pos2(x - a * 0.05, y - a * 0.62), c, 1.6);
@@ -395,7 +395,7 @@ fn icon_doc(p: &Painter, r: Rect, c: Color32) {
     p.add(Shape::convex_polygon(
         vec![egui::pos2(x - a, y - a * 1.3), egui::pos2(x + a * 0.6, y - a * 1.3), egui::pos2(x + a, y - a * 0.9), egui::pos2(x + a, y + a * 1.3), egui::pos2(x - a, y + a * 1.3)],
         Color32::TRANSPARENT,
-        Stroke::new(1.6, c),
+        Stroke::new(1.6_f32, c),
     ));
     line(&p, egui::pos2(x + a * 0.6, y - a * 1.3), egui::pos2(x + a * 0.6, y - a * 0.9), c, 1.5);
     line(&p, egui::pos2(x + a * 0.6, y - a * 0.9), egui::pos2(x + a, y - a * 0.9), c, 1.5);
@@ -403,7 +403,7 @@ fn icon_doc(p: &Painter, r: Rect, c: Color32) {
 fn icon_calendar(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height());
     let x = r.center().x; let y = r.center().y; let a = w * 0.28;
-    p.rect_stroke(Rect::from_center_size(egui::pos2(x, y + a * 0.1), egui::vec2(a * 2.0, a * 1.8)), 1.0, Stroke::new(1.6, c));
+    p.rect_stroke(Rect::from_center_size(egui::pos2(x, y + a * 0.1), egui::vec2(a * 2.0, a * 1.8)), 1.0, Stroke::new(1.6_f32, c));
     line(&p, egui::pos2(x - a, y - a * 0.28), egui::pos2(x + a, y - a * 0.28), c, 1.6);
     for dx in [-0.5, 0.0, 0.5] { for dy in [0.15, 0.55] {
         p.circle_filled(egui::pos2(x + a * dx * 1.4, y + a * dy * 1.8), 1.2, c);
@@ -412,7 +412,7 @@ fn icon_calendar(p: &Painter, r: Rect, c: Color32) {
 fn icon_help(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height());
     let x = r.center().x; let y = r.center().y; let a = w * 0.30;
-    p.circle_stroke(egui::pos2(x, y), a, Stroke::new(1.6, c));
+    p.circle_stroke(egui::pos2(x, y), a, Stroke::new(1.6_f32, c));
     p.circle_filled(egui::pos2(x, y), a * 0.20, c);
     for i in 0..8 {
         let an = (i as f32) * std::f32::consts::TAU / 8.0;
@@ -423,10 +423,10 @@ fn icon_help(p: &Painter, r: Rect, c: Color32) {
 fn icon_video(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height());
     let x = r.center().x; let y = r.center().y; let a = w * 0.28;
-    p.rect_stroke(Rect::from_center_size(egui::pos2(x - a * 0.25, y), egui::vec2(a * 1.5, a * 1.2)), 1.0, Stroke::new(1.6, c));
+    p.rect_stroke(Rect::from_center_size(egui::pos2(x - a * 0.25, y), egui::vec2(a * 1.5, a * 1.2)), 1.0, Stroke::new(1.6_f32, c));
     p.add(Shape::convex_polygon(
         vec![egui::pos2(x + a * 0.6, y - a * 0.55), egui::pos2(x + a * 1.25, y - a * 0.85), egui::pos2(x + a * 1.25, y + a * 0.85), egui::pos2(x + a * 0.6, y + a * 0.55)],
-        Color32::TRANSPARENT, Stroke::new(1.6, c),
+        Color32::TRANSPARENT, Stroke::new(1.6_f32, c),
     ));
 }
 fn icon_music(p: &Painter, r: Rect, c: Color32) {
@@ -457,7 +457,7 @@ fn icon_chevron(p: &Painter, r: Rect, c: Color32, down: bool, left: bool) {
 }
 fn icon_gear(p: &Painter, r: Rect, c: Color32) {
     let w = r.width().min(r.height()); let x = r.center().x; let y = r.center().y; let a = w * 0.26;
-    p.circle_stroke(egui::pos2(x, y), a * 0.62, Stroke::new(1.6, c));
+    p.circle_stroke(egui::pos2(x, y), a * 0.62, Stroke::new(1.6_f32, c));
     for i in 0..8 {
         let an = (i as f32) * std::f32::consts::TAU / 8.0;
         let (sn, cs) = an.sin_cos();
@@ -522,7 +522,7 @@ fn vline(p: &Painter, x: f32, y1: f32, y2: f32, w: f32, c: Color32) {
 }
 fn rounded(p: &Painter, r: Rect, rad: f32, fill: Color32, stroke: Option<Color32>) {
     p.rect_filled(r, rad, fill);
-    if let Some(c) = stroke { p.rect_stroke(r, rad, Stroke::new(1.2, c)); }
+    if let Some(c) = stroke { p.rect_stroke(r, rad, Stroke::new(1.2_f32, c)); }
 }
 fn short(s: &str, max: usize) -> String {
     let mut out: String = s.chars().take(max).collect();
@@ -588,8 +588,11 @@ impl JwApp {
         );
         let p = ui.painter().clone();
         p.rect_filled(outer, 0.0, PROMO_BG);
-        p.text(egui::pos2(outer.center().x, outer.top() + 78.0 * k), Align2::CENTER_TOP, "Abschnitte", font(60.0 * k, true), Color32::WHITE);
-        p.text(egui::pos2(outer.center().x, outer.top() + 185.0 * k), Align2::CENTER_TOP, "Ordne sie nach deinem Wunsch", font(34.0 * k, true), Color32::WHITE);
+        // Schriftzug wie auf dem Werbebild: grosse weisse Ueberschrift mit
+        // leichtem Schatten und eine etwas hellere, nicht ganz so fette Zeile.
+        p.text(egui::pos2(outer.center().x + 3.0 * k, outer.top() + 53.0 * k), Align2::CENTER_TOP, "Abschnitte", font(76.0 * k, true), Color32::from_rgb(0, 0, 84));
+        p.text(egui::pos2(outer.center().x, outer.top() + 50.0 * k), Align2::CENTER_TOP, "Abschnitte", font(76.0 * k, true), Color32::WHITE);
+        p.text(egui::pos2(outer.center().x, outer.top() + 174.0 * k), Align2::CENTER_TOP, "Ordne sie nach deinem Wunsch", FontId::new(40.0 * k, FontFamily::Name("semi".into())), Color32::from_rgb(0xe9, 0xea, 0xef));
         p.rect_filled(frame, 32.0 * k, pal.bg);
         p.rect_stroke(frame, 32.0 * k, Stroke::new(4.0 * k, ORANGE));
         let full = Rect::from_min_max(frame.min, egui::pos2(frame.max.x, outer.max.y));
@@ -639,12 +642,12 @@ impl JwApp {
         let s = self.s(); let pal = self.pal(); let p = ui.painter().clone();
         let cy = full.top() + h * 0.5;
         let menu = Rect::from_center_size(egui::pos2(full.left() + 36.0 * s, cy), egui::vec2(40.0 * s, 40.0 * s));
-        p.circle_stroke(menu.center(), 19.0 * s, Stroke::new(1.4, pal.border));
+        p.circle_stroke(menu.center(), 19.0 * s, Stroke::new(1.4_f32, pal.border));
         icon_menu(&p, menu, pal.fg);
         logo(&p, full.center().x, cy - 2.0 * s, s, pal);
         let av = Rect::from_center_size(egui::pos2(full.right() - 36.0 * s, cy), egui::vec2(40.0 * s, 40.0 * s));
         p.circle_filled(av.center(), 19.0 * s, pal.bg);
-        p.circle_stroke(av.center(), 19.0 * s, Stroke::new(1.4, ORANGE_DARK));
+        p.circle_stroke(av.center(), 19.0 * s, Stroke::new(1.4_f32, ORANGE_DARK));
         center_text(&p, av.center(), "D", 12.0 * s, BLUE_GREY, true);
         if hit(ui, full, menu, "menu").clicked() { self.sidebar = !self.sidebar; self.menu_note = None; }
         if hit(ui, full, av, "avatar").clicked() { self.screen = Screen::Settings; self.sidebar = false; }
@@ -960,7 +963,7 @@ impl JwApp {
         vline(&p, panel.right(), panel.top(), panel.bottom(), 1.0, pal.border);
         logo(&p, panel.left() + 60.0 * s, panel.top() + 34.0 * s, s, pal);
         let av = Rect::from_center_size(egui::pos2(panel.right() - 90.0 * s, panel.top() + 34.0 * s), egui::vec2(40.0 * s, 40.0 * s));
-        p.circle_stroke(av.center(), 19.0 * s, Stroke::new(1.4, ORANGE_DARK));
+        p.circle_stroke(av.center(), 19.0 * s, Stroke::new(1.4_f32, ORANGE_DARK));
         center_text(&p, av.center(), "D", 12.0 * s, BLUE_GREY, true);
         hline(&p, panel.left(), panel.right(), panel.top() + 68.0 * s, 1.0, pal.border);
         let mut y = panel.top() + 86.0 * s;

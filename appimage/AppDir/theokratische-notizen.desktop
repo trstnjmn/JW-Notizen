@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Theokratische Notizen
+Comment=Notizen, Bereiche und Programme – lokal, auf Deutsch
+Exec=theokratische-notizen
+Icon=theokratische-notizen
+Categories=Utility;Office;
+Terminal=false
