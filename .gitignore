@@ -3,6 +3,12 @@
 **/*.rs.bk
 *.pdb
 
+# Von den Bau-Skripten erzeugte Zwischendateien
+/android/build/
+/appimage/AppDir/
+/appimage/*.squashfs
+*.apk.idsig
+
 # Temporäre Dateien
 *.tmp
 *.log
